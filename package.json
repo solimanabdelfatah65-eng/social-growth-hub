@@ -1,0 +1,17 @@
+{
+  "name": "social-growth-hub",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Smart Drip-Feed & Squad Growth Platform (Arabic RTL Dark Glassmorphism) with SMM Panel API v2 connector",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vercel dev",
+    "test:api": "node tests/api-drip.test.mjs"
+  },
+  "dependencies": {
+    "@vercel/functions": "^3.9.0"
+  }
+}

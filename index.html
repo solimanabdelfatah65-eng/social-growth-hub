@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SocialGrowth Hub | منصة النمو التدريجي الذكي وتبادل الأصدقاء</title>
+  <meta name="description" content="منصة عربية ذكية لإدارة وجدولة زيادة اللايكات والمتابعين التدريجية لك ولأصدقائك مع موصل SMM Panel API v2." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Animated Cosmic Background -->
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- =========================================================
+       AUTH PORTAL VIEW (Friends & Multi-User Portal)
+       ========================================================= -->
+  <section id="auth-portal" class="auth-portal hidden">
+    <div class="auth-wrapper">
+      <div class="auth-hero glass-card">
+        <div class="brand-badge">
+          <span class="pulse-dot"></span>
+          <span>Smart Drip-Feed &amp; Squad Growth Engine</span>
+        </div>
+        <h1 class="auth-title">
+          منصة <span class="text-gradient">SocialGrowth Hub</span>
+        </h1>
+        <p class="auth-subtitle">
+          نظّم زيادة المتابعين واللايكات بشكل تدريجي وطبيعي لك ولأصدقائك، مع موزع الفيديوهات التلقائي وطابور تبادل الدعم وموصل <code dir="ltr">/api/drip</code> المتوافق مع <code dir="ltr">SMM API v2</code>.
+        </p>
+
+        <div class="auth-features-grid">
+          <div class="auth-feature-item">
+            <span class="feat-icon">👥</span>
+            <div>
+              <strong>حسابات مستقلة للأصدقاء</strong>
+              <p>رصيد نقاط وحملات وحسابات سوشيال لكل صديق.</p>
+            </div>
+          </div>
+          <div class="auth-feature-item">
+            <span class="feat-icon">🎬</span>
+            <div>
+              <strong>موزع الفيديوهات بالتناوب</strong>
+              <p>توزيع اللايكات تلقائياً وبالتساوي على كل روابطك.</p>
+            </div>
+          </div>
+          <div class="auth-feature-item">
+            <span class="feat-icon">⚡</span>
+            <div>
+              <strong>نظام تنفيذ مزدوج</strong>
+              <p>تبادل دعم الأصدقاء + إرسال API تلقائي كل 10 أو 60 دقيقة.</p>
+            </div>
+          </div>
+          <div class="auth-feature-item">
+            <span class="feat-icon">⏱️</span>
+            <div>
+              <strong>عداد حي وسجل زمني</strong>
+              <p>متابعة كل دفعة قادمة وتقدم كل فيديو لحظة بلحظة.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-card glass-card">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" data-auth-tab="login">تسجيل الدخول</button>
+          <button type="button" class="auth-tab" data-auth-tab="register">إنشاء حساب جديد</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="auth-form">
+          <div class="form-group">
+            <label for="login-identifier">اسم المستخدم أو البريد الإلكتروني</label>
+            <input id="login-identifier" type="text" placeholder="مثال: soliman أو ahmed_tk" required autocomplete="username" />
+          </div>
+          <div class="form-group">
+            <label for="login-password">كلمة المرور</label>
+            <input id="login-password" type="password" placeholder="أدخل كلمة المرور" required autocomplete="current-password" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">دخول إلى المنصة</button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" class="auth-form hidden">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="reg-name">الاسم الظاهر</label>
+              <input id="reg-name" type="text" placeholder="مثال: كريم محمد" required />
+            </div>
+            <div class="form-group">
+              <label for="reg-username">اسم المستخدم (@)</label>
+              <input id="reg-username" type="text" dir="ltr" placeholder="kareem_pro" required />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="reg-email">البريد الإلكتروني</label>
+              <input id="reg-email" type="email" dir="ltr" placeholder="kareem@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="reg-password">كلمة المرور</label>
+              <input id="reg-password" type="password" placeholder="6 أحرف على الأقل" minlength="4" required />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="reg-platform">المنصة الأساسية</label>
+              <select id="reg-platform">
+                <option value="tiktok">TikTok</option>
+                <option value="instagram">Instagram</option>
+                <option value="youtube">YouTube</option>
+                <option value="facebook">Facebook</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="reg-avatar">الأفاتار المميز</label>
+              <select id="reg-avatar">
+                <option value="🚀">🚀 صاروخ النمو</option>
+                <option value="⚡">⚡ صانع المحتوى</option>
+                <option value="👑">👑 قائد الفريق</option>
+                <option value="🎯">🎯 قناص التفاعل</option>
+                <option value="💎">💎 نجم السوشيال</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">إنشاء حساب والحصول على 150 نقطة ترحيبية</button>
+        </form>
+
+        <!-- Quick Squad Demo Switcher -->
+        <div class="quick-demo-box">
+          <div class="quick-demo-header">
+            <span>الدخول السريع لحسابات الأصدقاء (لتجربة التبادل فوراً)</span>
+          </div>
+          <div id="quick-demo-users" class="quick-demo-grid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MAIN APP SHELL
+       ========================================================= -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Top Header -->
+    <header class="topbar glass-card">
+      <div class="topbar-brand">
+        <div class="logo-mark" aria-hidden="true">✦</div>
+        <div>
+          <span class="logo-title">SocialGrowth Hub</span>
+          <span class="logo-sub">جدولة النمو التدريجي وتبادل الأصدقاء</span>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <button type="button" class="nav-pill active" data-tab="scheduler">
+          <span class="nav-icon">🎛️</span>
+          <span>المجدول الذكي</span>
+        </button>
+        <button type="button" class="nav-pill" data-tab="squad">
+          <span class="nav-icon">🤝</span>
+          <span>طابور الأصدقاء</span>
+          <span id="squad-badge-count" class="nav-badge">0</span>
+        </button>
+        <button type="button" class="nav-pill" data-tab="tracker">
+          <span class="nav-icon">📊</span>
+          <span>المتابعة والسجل</span>
+        </button>
+        <button type="button" class="nav-pill" data-tab="settings">
+          <span class="nav-icon">⚙️</span>
+          <span>إعدادات الـ API</span>
+        </button>
+      </nav>
+
+      <div class="user-bar">
+        <div class="points-pill" title="رصيد نقاط التبادل">
+          <span>💎</span>
+          <strong id="header-user-points">0</strong>
+          <small>نقطة</small>
+        </div>
+        <div class="user-profile-chip">
+          <span id="header-user-avatar" class="user-avatar">🚀</span>
+          <div class="user-meta">
+            <strong id="header-user-name">المستخدم</strong>
+            <small id="header-user-handle" dir="ltr">@user</small>
+          </div>
+        </div>
+        <button type="button" id="logout-btn" class="btn btn-ghost btn-sm" title="تبديل الحساب أو تسجيل الخروج">
+          تبديل الحساب
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+      <!-- Live Telemetry KPI Strip -->
+      <section class="kpi-grid" aria-label="إحصائيات حية">
+        <article class="kpi-card glass-card kpi-countdown">
+          <div class="kpi-top">
+            <span class="kpi-label">الدفعة القادمة خلال</span>
+            <span class="live-indicator"><span class="pulse-dot"></span> مباشر</span>
+          </div>
+          <div id="hero-countdown" class="kpi-value mono-digits" dir="ltr">--:--</div>
+          <div id="hero-next-target" class="kpi-foot">لا توجد حملات نشطة حالياً</div>
+        </article>
+
+        <article class="kpi-card glass-card">
+          <div class="kpi-top">
+            <span class="kpi-label">حملاتي النشطة</span>
+            <span class="kpi-emoji">🔥</span>
+          </div>
+          <div id="kpi-active-campaigns" class="kpi-value mono-digits">0</div>
+          <div id="kpi-daily-target" class="kpi-foot">الهدف اليومي: 0 عملية</div>
+        </article>
+
+        <article class="kpi-card glass-card">
+          <div class="kpi-top">
+            <span class="kpi-label">رصيد النقاط والدعم</span>
+            <span class="kpi-emoji">💎</span>
+          </div>
+          <div id="kpi-points" class="kpi-value mono-digits">0</div>
+          <div id="kpi-assists" class="kpi-foot">عمليات دعم للأصدقاء: 0</div>
+        </article>
+
+        <article class="kpi-card glass-card">
+          <div class="kpi-top">
+            <span class="kpi-label">إجمالي التنفيذ الفعلي</span>
+            <span class="kpi-emoji">📈</span>
+          </div>
+          <div id="kpi-delivered" class="kpi-value mono-digits">0</div>
+          <div id="kpi-api-status" class="kpi-foot">الموصل: جاهز (/api/drip)</div>
+        </article>
+      </section>
+
+      <!-- =====================================================
+           TAB 1: SMART DRIP-FEED SCHEDULER & MY CAMPAIGNS
+           ===================================================== -->
+      <section id="tab-scheduler" class="tab-panel active">
+        <div class="scheduler-layout">
+          <!-- Campaign Builder -->
+          <div class="glass-card panel-card">
+            <div class="panel-header">
+              <div>
+                <h2>مجدول الزيادة التدريجية الذكي</h2>
+                <p>اضبط العدد اليومي والفاصل الزمني بدقة، وأضف عدة فيديوهات لتوزيع اللايكات بالتناوب والتساوي تلقائياً.</p>
+              </div>
+              <span class="chip chip-accent">Smart Drip-Feed</span>
+            </div>
+
+            <form id="campaign-form" class="campaign-form">
+              <!-- Platform Selection -->
+              <div class="form-group">
+                <label>اختر المنصة</label>
+                <div class="platform-grid" role="radiogroup" aria-label="اختر المنصة">
+                  <label class="platform-option active">
+                    <input type="radio" name="platform" value="instagram" checked />
+                    <span class="plat-dot plat-instagram"></span>
+                    <span>Instagram</span>
+                  </label>
+                  <label class="platform-option">
+                    <input type="radio" name="platform" value="tiktok" />
+                    <span class="plat-dot plat-tiktok"></span>
+                    <span>TikTok</span>
+                  </label>
+                  <label class="platform-option">
+                    <input type="radio" name="platform" value="youtube" />
+                    <span class="plat-dot plat-youtube"></span>
+                    <span>YouTube</span>
+                  </label>
+                  <label class="platform-option">
+                    <input type="radio" name="platform" value="facebook" />
+                    <span class="plat-dot plat-facebook"></span>
+                    <span>Facebook</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Goal Type & Execution Engine -->
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="camp-target-type">نوع الزيادة المستهدفة</label>
+                  <select id="camp-target-type">
+                    <option value="likes">لايكات متدرجة (توزيع على الفيديوهات)</option>
+                    <option value="followers">متابعين متدرجين (للحساب الأساسي)</option>
+                    <option value="both">مدمج: متابعين للحساب + لايكات للفيديوهات</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="camp-engine-mode">نظام التنفيذ</label>
+                  <select id="camp-engine-mode">
+                    <option value="hybrid">مختلط (طابور الأصدقاء + موصل API)</option>
+                    <option value="squad">وضع تبادل الأصدقاء فقط (Squad Queue)</option>
+                    <option value="api">وضع الإرسال التلقائي عبر API (/api/drip)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Daily Target & Batch Size -->
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="camp-daily-target">العدد اليومي المستهدف</label>
+                  <div class="input-with-chips">
+                    <input id="camp-daily-target" type="number" min="1" max="5000" value="12" required />
+                    <div class="quick-chips">
+                      <button type="button" class="mini-chip" data-set-target="10">10</button>
+                      <button type="button" class="mini-chip" data-set-target="20">20</button>
+                      <button type="button" class="mini-chip" data-set-target="50">50</button>
+                      <button type="button" class="mini-chip" data-set-target="100">100</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="camp-qty-per-run">الكمية في كل دفعة (Runs Quantity)</label>
+                  <input id="camp-qty-per-run" type="number" min="1" max="500" value="1" required />
+                </div>
+              </div>
+
+              <!-- Interval Selector -->
+              <div class="form-group">
+                <label>الفاصل الزمني للتنفيذ بدقة</label>
+                <div class="interval-grid">
+                  <button type="button" class="interval-pill active" data-interval="10">كل 10 دقائق</button>
+                  <button type="button" class="interval-pill" data-interval="30">كل 30 دقيقة</button>
+                  <button type="button" class="interval-pill" data-interval="60">كل ساعة</button>
+                  <button type="button" class="interval-pill" data-interval="custom">فاصل مخصص بالدقائق</button>
+                </div>
+                <div id="custom-interval-box" class="custom-interval-box hidden">
+                  <label for="camp-custom-interval">أدخل الفاصل الزمني (بالدقائق):</label>
+                  <input id="camp-custom-interval" type="number" min="1" max="1440" value="15" />
+                </div>
+              </div>
+
+              <!-- Main Profile URL for Followers -->
+              <div class="form-group">
+                <div class="label-row">
+                  <label for="camp-profile-url">رابط الحساب الأساسي للمتابعين</label>
+                  <button type="button" id="fill-saved-profile-btn" class="link-btn">استيراد من حساباتي المحفوظة</button>
+                </div>
+                <input id="camp-profile-url" type="url" dir="ltr" placeholder="https://www.instagram.com/your_account/" />
+              </div>
+
+              <!-- Multi-Video Rotator -->
+              <div class="rotator-box">
+                <div class="rotator-header">
+                  <div>
+                    <h3>موزع اللايكات على كل الفيديوهات (Multi-Video Rotator)</h3>
+                    <p>أضف روابط فيديوهاتك ليوزع النظام اللايكات بالتناوب والتساوي على كل فيديو تلقائياً.</p>
+                  </div>
+                  <button type="button" id="toggle-bulk-videos-btn" class="btn btn-ghost btn-sm">إلصاق روابط متعددة</button>
+                </div>
+
+                <div class="video-add-row">
+                  <input id="new-video-url" type="url" dir="ltr" placeholder="https://www.tiktok.com/@user/video/123456..." />
+                  <button type="button" id="add-video-btn" class="btn btn-secondary">+ إضافة فيديو</button>
+                </div>
+
+                <div id="bulk-videos-box" class="bulk-videos-box hidden">
+                  <textarea id="bulk-videos-input" rows="3" dir="ltr" placeholder="ألصق كل رابط فيديو في سطر مستقل..."></textarea>
+                  <button type="button" id="apply-bulk-videos-btn" class="btn btn-secondary btn-sm">إضافة جميع الروابط</button>
+                </div>
+
+                <div id="video-rotator-list" class="video-rotator-list"></div>
+
+                <!-- Live Rotation Distribution Summary -->
+                <div id="rotator-summary-box" class="rotator-summary-box"></div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-lg">🚀 إنشاء وجدولة الحملة الآن</button>
+                <button type="button" id="dispatch-now-api-btn" class="btn btn-outline">⚡ إرسال فوري عبر /api/drip</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Active Campaigns Column -->
+          <div class="glass-card panel-card">
+            <div class="panel-header">
+              <div>
+                <h2>حملاتي المجدولة</h2>
+                <p>تحكم في حملاتك، راقب دورة التناوب، أو أرسل دفعة جديدة عبر الـ API.</p>
+              </div>
+              <span id="my-campaigns-count" class="chip">0 حملة</span>
+            </div>
+            <div id="my-campaigns-list" class="campaigns-stack"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           TAB 2: SQUAD EXCHANGE QUEUE
+           ===================================================== -->
+      <section id="tab-squad" class="tab-panel">
+        <div class="glass-card panel-card">
+          <div class="panel-header wrap">
+            <div>
+              <h2>طابور تبادل الدعم بين الأصدقاء (Squad Exchange Queue)</h2>
+              <p>نفّذ اللايك أو المتابعة لحسابات أصدقائك بضغطة واحدة لفتح الرابط مباشرة وكسب نقاط تدعم بها حملاتك بالمثل.</p>
+            </div>
+            <div class="squad-reward-legend">
+              <span class="chip chip-cyan">لايك = +5 نقاط</span>
+              <span class="chip chip-violet">متابعة = +10 نقاط</span>
+            </div>
+          </div>
+
+          <!-- Filters -->
+          <div class="filters-bar">
+            <div class="filter-group">
+              <label for="squad-filter-owner">نطاق المهام:</label>
+              <select id="squad-filter-owner">
+                <option value="friends">مهام الأصدقاء المتاحة للكسب</option>
+                <option value="all">جميع مهام الفريق</option>
+                <option value="mine">مهام حملاتي فقط</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="squad-filter-platform">المنصة:</label>
+              <select id="squad-filter-platform">
+                <option value="all">كل المنصات</option>
+                <option value="instagram">Instagram</option>
+                <option value="tiktok">TikTok</option>
+                <option value="youtube">YouTube</option>
+                <option value="facebook">Facebook</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="squad-filter-type">النوع:</label>
+              <select id="squad-filter-type">
+                <option value="all">الكل (لايك + متابعة)</option>
+                <option value="likes">لايكات فقط</option>
+                <option value="followers">متابعين فقط</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="squad-queue-grid" class="squad-queue-grid"></div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           TAB 3: LIVE TRACKER & ACTIVITY LOG
+           ===================================================== -->
+      <section id="tab-tracker" class="tab-panel">
+        <!-- Spotlight Countdown & Auto-Tick -->
+        <div class="glass-card panel-card tracker-spotlight">
+          <div class="spotlight-main">
+            <div class="spotlight-info">
+              <span class="chip chip-accent">المتابعة الحية (Live Drip Tracker)</span>
+              <h2 id="spotlight-title">اللايك / المتابعة القادمة</h2>
+              <p id="spotlight-desc">راقب العد التنازلي المباشر للدفعة القادمة وتقدم كل فيديو وحساب في الوقت الفعلي.</p>
+            </div>
+            <div class="spotlight-timer-box">
+              <span class="timer-caption">الدفعة القادمة خلال</span>
+              <div id="spotlight-countdown" class="spotlight-digits mono-digits" dir="ltr">00:00</div>
+              <label class="switch-row">
+                <input type="checkbox" id="auto-tick-toggle" checked />
+                <span>تفعيل الجدولة الحية التلقائية عند انتهاء العداد</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Per-Account & Per-Video Progress Bars -->
+        <div class="glass-card panel-card">
+          <div class="panel-header">
+            <div>
+              <h2>تقدم الحسابات والفيديوهات</h2>
+              <p>شريط تقدم حي لكل حساب أساسي ولكل فيديو ضمن موزع التناوب.</p>
+            </div>
+          </div>
+          <div id="tracker-progress-grid" class="tracker-progress-grid"></div>
+        </div>
+
+        <!-- Activity Log Table -->
+        <div class="glass-card panel-card">
+          <div class="panel-header wrap">
+            <div>
+              <h2>السجل الزمني للعمليات (Activity Log)</h2>
+              <p>توثيق كامل لكل عملية تنفيذ (الوقت، المنصة، رابط الفيديو أو الحساب، المحرك، والحالة).</p>
+            </div>
+            <div class="log-actions">
+              <button type="button" id="export-logs-btn" class="btn btn-ghost btn-sm">تصدير JSON</button>
+              <button type="button" id="clear-logs-btn" class="btn btn-ghost btn-sm">مسح السجل</button>
+            </div>
+          </div>
+
+          <div class="filters-bar">
+            <div class="filter-group">
+              <label for="log-filter-platform">المنصة:</label>
+              <select id="log-filter-platform">
+                <option value="all">الكل</option>
+                <option value="instagram">Instagram</option>
+                <option value="tiktok">TikTok</option>
+                <option value="youtube">YouTube</option>
+                <option value="facebook">Facebook</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="log-filter-status">الحالة:</label>
+              <select id="log-filter-status">
+                <option value="all">كل الحالات</option>
+                <option value="completed">مكتمل</option>
+                <option value="api_scheduled">مجدول عبر API</option>
+                <option value="failed">فشل</option>
+              </select>
+            </div>
+            <div class="filter-group grow">
+              <label for="log-search">بحث في الروابط أو المنفذ:</label>
+              <input id="log-search" type="search" placeholder="ابحث بالرابط أو اسم الصديق..." />
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="activity-table">
+              <thead>
+                <tr>
+                  <th>الوقت</th>
+                  <th>المنصة</th>
+                  <th>العملية والمنفذ</th>
+                  <th>الرابط المستهدف</th>
+                  <th>الحالة</th>
+                </tr>
+              </thead>
+              <tbody id="activity-log-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           TAB 4: API SETTINGS & SOCIAL PROFILES
+           ===================================================== -->
+      <section id="tab-settings" class="tab-panel">
+        <div class="settings-grid">
+          <!-- Serverless SMM API v2 Settings -->
+          <div class="glass-card panel-card">
+            <div class="panel-header">
+              <div>
+                <h2>موصل الـ API التلقائي (SMM Panel API v2)</h2>
+                <p>اربط أي لوحة SMM متوافقة مع معيار v2 لإرسال طلبات Drip-Feed تلقائياً عبر مسار <code dir="ltr">/api/drip</code>.</p>
+              </div>
+              <span class="chip chip-cyan">Vercel Serverless</span>
+            </div>
+
+            <form id="api-settings-form" class="settings-form">
+              <div class="form-group">
+                <label for="set-api-url">رابط الـ API (SMM Panel API v2 URL)</label>
+                <input id="set-api-url" type="url" dir="ltr" placeholder="https://your-smm-panel.com/api/v2" />
+                <small class="field-hint">اتركه فارغاً أو فعّل وضع المحاكاة للاختبار الآمن دون استهلاك رصيد خارجي.</small>
+              </div>
+
+              <div class="form-group">
+                <label for="set-api-key">مفتاح الـ API (API Key)</label>
+                <div class="input-action-inline">
+                  <input id="set-api-key" type="password" dir="ltr" placeholder="أدخل API Key الخاص بك" />
+                  <button type="button" id="toggle-api-key-btn" class="btn btn-ghost btn-sm">إظهار</button>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="set-service-likes">رقم خدمة اللايكات (Service ID)</label>
+                  <input id="set-service-likes" type="text" dir="ltr" value="101" />
+                </div>
+                <div class="form-group">
+                  <label for="set-service-followers">رقم خدمة المتابعين (Service ID)</label>
+                  <input id="set-service-followers" type="text" dir="ltr" value="202" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="switch-row">
+                  <input id="set-dry-run" type="checkbox" checked />
+                  <span>تفعيل وضع المحاكاة الآمن (Dry-Run) عند استدعاء <code dir="ltr">/api/drip</code></span>
+                </label>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">حفظ إعدادات الـ API</button>
+                <button type="button" id="test-api-btn" class="btn btn-secondary">اختبار الاتصال (/api/drip)</button>
+                <button type="button" id="sample-drip-btn" class="btn btn-outline">تجربة إرسال Drip (10 دقائق)</button>
+              </div>
+            </form>
+
+            <div class="api-inspector">
+              <div class="inspector-header">
+                <span>مخرجات خادم <code dir="ltr">/api/drip</code> المباشرة</span>
+                <span id="api-inspector-status" class="chip">بانتظار الطلب</span>
+              </div>
+              <pre id="api-inspector-output" dir="ltr">{ "status": "ready", "endpoint": "/api/drip", "standard": "SMM Panel API v2" }</pre>
+            </div>
+          </div>
+
+          <!-- Social Profiles Manager -->
+          <div class="glass-card panel-card">
+            <div class="panel-header">
+              <div>
+                <h2>حساباتي الاجتماعية</h2>
+                <p>احفظ روابط حساباتك الأساسية على المنصات الأربع لاستدعائها بضغطة واحدة داخل المجدول.</p>
+              </div>
+            </div>
+
+            <form id="social-profiles-form" class="settings-form">
+              <div class="social-profile-card">
+                <div class="social-card-title"><span class="plat-dot plat-instagram"></span> Instagram</div>
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="prof-ig-handle">اسم الحساب</label>
+                    <input id="prof-ig-handle" type="text" dir="ltr" placeholder="@your_ig" />
+                  </div>
+                  <div class="form-group">
+                    <label for="prof-ig-url">رابط الحساب</label>
+                    <input id="prof-ig-url" type="url" dir="ltr" placeholder="https://instagram.com/..." />
+                  </div>
+                </div>
+              </div>
+
+              <div class="social-profile-card">
+                <div class="social-card-title"><span class="plat-dot plat-tiktok"></span> TikTok</div>
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="prof-tt-handle">اسم الحساب</label>
+                    <input id="prof-tt-handle" type="text" dir="ltr" placeholder="@your_tiktok" />
+                  </div>
+                  <div class="form-group">
+                    <label for="prof-tt-url">رابط الحساب</label>
+                    <input id="prof-tt-url" type="url" dir="ltr" placeholder="https://tiktok.com/@..." />
+                  </div>
+                </div>
+              </div>
+
+              <div class="social-profile-card">
+                <div class="social-card-title"><span class="plat-dot plat-youtube"></span> YouTube</div>
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="prof-yt-handle">اسم القناة</label>
+                    <input id="prof-yt-handle" type="text" dir="ltr" placeholder="@your_channel" />
+                  </div>
+                  <div class="form-group">
+                    <label for="prof-yt-url">رابط القناة</label>
+                    <input id="prof-yt-url" type="url" dir="ltr" placeholder="https://youtube.com/@..." />
+                  </div>
+                </div>
+              </div>
+
+              <div class="social-profile-card">
+                <div class="social-card-title"><span class="plat-dot plat-facebook"></span> Facebook</div>
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="prof-fb-handle">اسم الصفحة</label>
+                    <input id="prof-fb-handle" type="text" dir="ltr" placeholder="Your Page" />
+                  </div>
+                  <div class="form-group">
+                    <label for="prof-fb-url">رابط الصفحة</label>
+                    <input id="prof-fb-url" type="url" dir="ltr" placeholder="https://facebook.com/..." />
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-full">حفظ حساباتي الاجتماعية</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- =========================================================
+       MANDATORY DECORATED FOOTER
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="footer-glass">
+      <p class="footer-copy">
+        جميع الحقوق محفوظة © | By SWE Soliman Abdelfatah | <span class="ilsemo-badge">✦ <span class="ilsemo-brand">ILSEMO</span> ✦</span>
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
